@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/nav_home">
+
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="org.kulturjuara.assessment.fragments.HomeFragment"
+        android:label="Home" />
+    <fragment
+        android:id="@+id/nav_vision"
+        android:name="org.kulturjuara.assessment.fragments.VisionFragment"
+        android:label="Vision" />
+    <fragment
+        android:id="@+id/nav_journal"
+        android:name="org.kulturjuara.assessment.fragments.JournalFragment"
+        android:label="Journal" />
+    <fragment
+        android:id="@+id/nav_profile"
+        android:name="org.kulturjuara.assessment.fragments.ProfileFragment"
+        android:label="Profile" />
+</navigation>

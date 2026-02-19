@@ -1,0 +1,39 @@
+{
+    "project_info": {
+        "project_number": "291819472204",
+        "project_id": "kultur-juara-ba-59925955-1dbff",
+        "storage_bucket": "kultur-juara-ba-59925955-1dbff.firebasestorage.app"
+    },
+    "client": [
+        {
+            "client_info": {
+                "mobilesdk_app_id": "1:291819472204:android:992cc2871ceafae8a5bbe9",
+                "android_client_info": {
+                    "package_name": "org.kulturjuara.assessment"
+                }
+            },
+            "oauth_client": [
+                {
+                    "client_id": "291819472204-lt5o7g8p3fno1j0q22mv0jsdu4od1i6t.apps.googleusercontent.com",
+                    "client_type": 3
+                }
+            ],
+            "api_key": [
+                {
+                    "current_key": "AIzaSyDc_SZXN8U04xSpcbXYZ7YGLioNbxgNjWc"
+                }
+            ],
+            "services": {
+                "appinvite_service": {
+                    "other_platform_oauth_client": [
+                        {
+                            "client_id": "291819472204-lt5o7g8p3fno1j0q22mv0jsdu4od1i6t.apps.googleusercontent.com",
+                            "client_type": 3
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "configuration_version": "1"
+}

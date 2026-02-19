@@ -1,5 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- Brand Colors -->
+    <color name="brand_red">#ca1f3d</color>
+    <color name="brand_yellow">#ffbe00</color>
+    <color name="brand_black">#121212</color>
+    <color name="brand_white">#F5F5F5</color>
+    <color name="brand_cyan">#00FFFF</color>
+    <color name="brand_dark_overlay">#CC121212</color>
+
+    <!-- MD3 Theme Colors (Generated/Adapted for Brand) -->
+    <!-- Primary (Red) -->
+    <color name="md_theme_light_primary">#ca1f3d</color>
+    <color name="md_theme_light_onPrimary">#FFFFFF</color>
+    <color name="md_theme_light_primaryContainer">#ffdad6</color>
+    <color name="md_theme_light_onPrimaryContainer">#41000b</color>
+    <color name="md_theme_dark_primary">#ffb3ac</color>
+    <color name="md_theme_dark_onPrimary">#680009</color>
+    <color name="md_theme_dark_primaryContainer">#930012</color>
+    <color name="md_theme_dark_onPrimaryContainer">#ffdad6</color>
+
+    <!-- Secondary (Yellow) -->
+    <color name="md_theme_light_secondary">#ffbe00</color>
+    <color name="md_theme_light_onSecondary">#000000</color>
+    <color name="md_theme_light_secondaryContainer">#ffffb0</color>
+    <color name="md_theme_light_onSecondaryContainer">#261900</color>
+    <color name="md_theme_dark_secondary">#ffbe00</color> <!-- Keep yellow vivid in dark mode -->
+    <color name="md_theme_dark_onSecondary">#000000</color>
+    <color name="md_theme_dark_secondaryContainer">#513b00</color>
+    <color name="md_theme_dark_onSecondaryContainer">#ffeeb0</color>
+
+    <!-- Tertiary (White/Grey Accent) -->
+    <color name="md_theme_light_tertiary">#121212</color>
+    <color name="md_theme_light_onTertiary">#FFFFFF</color>
+    <color name="md_theme_light_tertiaryContainer">#dbece0</color>
+    <color name="md_theme_light_onTertiaryContainer">#101f16</color>
+    <color name="md_theme_dark_tertiary">#bfcbad</color>
+    <color name="md_theme_dark_onTertiary">#2a331e</color>
+    <color name="md_theme_dark_tertiaryContainer">#404a33</color>
+    <color name="md_theme_dark_onTertiaryContainer">#dbece0</color>
+
+    <!-- Background & Surface (Forcing Dark/Sporty Vibe) -->
+    <color name="md_theme_light_background">#121212</color> <!-- Force Dark Background -->
+    <color name="md_theme_light_onBackground">#E2E2E2</color>
+    <color name="md_theme_light_surface">#121212</color>
+    <color name="md_theme_light_onSurface">#E2E2E2</color>
+    
+    <color name="md_theme_dark_background">#121212</color>
+    <color name="md_theme_dark_onBackground">#E2E2E2</color>
+    <color name="md_theme_dark_surface">#121212</color>
+    <color name="md_theme_dark_onSurface">#E2E2E2</color>
+
+    <!-- Outline & Error -->
+    <color name="md_theme_light_outline">#857373</color>
+    <color name="md_theme_dark_outline">#9f8c8c</color>
+    <color name="md_theme_light_error">#BA1A1A</color>
+    <color name="md_theme_dark_error">#FFB4AB</color>
+
+    <!-- Common references -->
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
 </resources>

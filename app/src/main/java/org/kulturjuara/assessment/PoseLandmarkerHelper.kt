@@ -47,17 +47,17 @@ class PoseLandmarkerHelper(
     fun detectLiveStream(bitmap: Bitmap, isFrontCamera: Boolean) {
         if (poseLandmarker == null) return
 
-        // Rotasi & Mirroring Matrix (Penting untuk Production agar orientasi benar)
-        val matrix = Matrix().apply {
-            // CameraX biasanya mengirim gambar rotasi 0, kita tidak perlu rotasi tambahan
-            // kecuali jika preview terbalik.
-            if (isFrontCamera) {
-                postScale(-1f, 1f, bitmap.width / 2f, bitmap.height / 2f) // Mirror untuk selfie
+        val mpImage = if (isFrontCamera) {
+            // Rotasi & Mirroring Matrix (Penting untuk Production agar orientasi benar)
+            val matrix = Matrix().apply {
+                 postScale(-1f, 1f, bitmap.width / 2f, bitmap.height / 2f) // Mirror untuk selfie
             }
+            val rotatedBitmap = Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
+            BitmapImageBuilder(rotatedBitmap).build()
+        } else {
+            // Optimization: Use original bitmap directly if no rotation needed
+            BitmapImageBuilder(bitmap).build()
         }
-
-        val rotatedBitmap = Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
-        val mpImage = BitmapImageBuilder(rotatedBitmap).build()
 
         detectAsync(mpImage, SystemClock.uptimeMillis())
     }

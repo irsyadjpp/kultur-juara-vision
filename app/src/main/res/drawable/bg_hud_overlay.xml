@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Border -->
+    <item>
+        <shape android:shape="rectangle">
+            <stroke
+                android:width="2dp"
+                android:color="#8000FFFF" /> <!-- Cyan with alpha -->
+            <corners android:radius="16dp" />
+            <solid android:color="#00000000" />
+        </shape>
+    </item>
+    
+    <!-- Corner Accents (Simulated with insets or just keep simple border for now) -->
+    <!-- For simplicity in XML, a clean border with a scanner line effect is better -->
+</layer-list>

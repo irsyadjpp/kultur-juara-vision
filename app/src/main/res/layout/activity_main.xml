@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#000000">
+    android:background="@color/brand_black">
 
     <androidx.camera.view.PreviewView
         android:id="@+id/viewFinder"
@@ -29,24 +29,31 @@
         android:id="@+id/topPanel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#CC000000"
+        android:background="@drawable/bg_panel_sporty"
+        android:layout_margin="12dp"
+        android:elevation="4dp"
         android:orientation="vertical"
-        android:padding="12dp"
+        android:padding="16dp"
         app:layout_constraintTop_toTopOf="parent">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/header_ykji"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/brand_white"
             android:textAlignment="center"
             android:textStyle="bold"
-            android:textSize="14sp"/>
+            android:fontFamily="sans-serif-black"
+            android:textSize="16sp"
+            android:textAllCaps="true"
+            android:letterSpacing="0.05"/>
 
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp">
+            android:layout_marginTop="12dp"
+            android:overScrollMode="never"
+            android:scrollbars="none">
 
             <RadioGroup
                 android:id="@+id/rgMode"
@@ -60,7 +67,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Siku"
-                    android:textColor="#FFFFFF"
+                    android:textColor="@color/brand_white"
+                    android:buttonTint="@color/brand_yellow"
                     android:checked="true"/>
 
                 <RadioButton
@@ -68,16 +76,18 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Jump"
-                    android:textColor="#FFFFFF"
-                    android:layout_marginStart="16dp"/>
+                    android:textColor="@color/brand_white"
+                    android:buttonTint="@color/brand_yellow"
+                    android:layout_marginStart="24dp"/>
 
                 <RadioButton
                     android:id="@+id/rbReaction"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Reaksi"
-                    android:textColor="#FFFFFF"
-                    android:layout_marginStart="16dp"/>
+                    android:textColor="@color/brand_white"
+                    android:buttonTint="@color/brand_yellow"
+                    android:layout_marginStart="24dp"/>
             </RadioGroup>
         </HorizontalScrollView>
 
@@ -88,13 +98,14 @@
             android:orientation="horizontal"
             android:gravity="center"
             android:visibility="gone"
-            android:layout_marginTop="8dp">
+            android:layout_marginTop="12dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Tinggi (cm): "
-                android:textColor="#FFD700"/>
+                android:textColor="@color/brand_yellow"
+                android:textStyle="bold"/>
 
             <EditText
                 android:id="@+id/etHeight"
@@ -102,8 +113,10 @@
                 android:layout_height="wrap_content"
                 android:text="170"
                 android:inputType="number"
-                android:textColor="#FFFFFF"
-                android:textAlignment="center"/>
+                android:textColor="@color/brand_white"
+                android:backgroundTint="@color/brand_red"
+                android:textAlignment="center"
+                android:textStyle="bold"/>
 
             <Button
                 android:id="@+id/btnCalibrate"
@@ -111,8 +124,10 @@
                 android:layout_height="40dp"
                 android:text="Set Nol"
                 android:textSize="12sp"
-                android:layout_marginStart="8dp"
-                android:backgroundTint="#00BCD4"/>
+                android:layout_marginStart="12dp"
+                android:backgroundTint="@color/brand_red"
+                android:textColor="@color/white"
+                style="@style/Widget.MaterialComponents.Button.UnelevatedButton"/>
         </LinearLayout>
     </LinearLayout>
 
@@ -123,7 +138,8 @@
         android:layout_margin="24dp"
         android:contentDescription="Aksi"
         android:src="@android:drawable/ic_menu_camera"
-        app:backgroundTint="#FFD700"
+        app:backgroundTint="@color/brand_yellow"
+        app:tint="@color/brand_black"
         app:layout_constraintBottom_toTopOf="@id/panelResult"
         app:layout_constraintEnd_toEndOf="parent"/>
 
@@ -132,7 +148,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:background="#E6000000"
+        android:background="@drawable/bg_panel_sporty"
+        android:layout_margin="12dp"
         android:padding="20dp"
         app:layout_constraintBottom_toBottomOf="parent">
 
@@ -141,18 +158,24 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="-"
-            android:textColor="#FFFFFF"
-            android:textSize="42sp"
+            android:textColor="@color/brand_white"
+            android:textSize="48sp"
             android:textStyle="bold"
-            android:gravity="center"/>
+            android:fontFamily="sans-serif-black"
+            android:gravity="center"
+            android:shadowColor="@color/brand_red"
+            android:shadowDx="2"
+            android:shadowDy="2"
+            android:shadowRadius="4"/>
 
         <TextView
             android:id="@+id/tvSubInfo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/status_waiting"
-            android:textColor="#FFC107"
+            android:textColor="@color/brand_yellow"
             android:textSize="18sp"
+            android:textStyle="italic"
             android:gravity="center"
             android:layout_marginTop="4dp"/>
     </LinearLayout>

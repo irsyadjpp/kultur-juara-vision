@@ -59,6 +59,16 @@ class MainActivity : AppCompatActivity(), PoseLandmarkerHelper.LandmarkerListene
         cameraExecutor = Executors.newSingleThreadExecutor()
         poseLandmarkerHelper = PoseLandmarkerHelper(this, this)
 
+        val athleteName = intent.getStringExtra("ATHLETE_NAME") ?: "ATLET"
+        // Tampilkan nama atlet di header (menggantikan string static jika perlu, atau tambahkan TextView baru)
+        // Untuk saat ini kita override text header YKJI agar personal
+        // binding.root.findViewById<android.widget.TextView>(R.id.headerTitle)?.text = "TRAINING: $athleteName"
+        // Karena ID header di layout belum fix (masih textview biasa di linear layout), kita cari TextView pertama di topPanel
+        // Atau lebih baik update layout XML nanti untuk kasih ID.
+        // Quick fix: Akses child pertama dari topPanel (TextView Header)
+        val headerText = binding.topPanel.getChildAt(0) as? android.widget.TextView
+        headerText?.text = "TRAINING: ${athleteName.uppercase()}"
+
         setupUI()
 
         if (allPermissionsGranted()) {
@@ -153,6 +163,7 @@ class MainActivity : AppCompatActivity(), PoseLandmarkerHelper.LandmarkerListene
 
             val imageAnalyzer = ImageAnalysis.Builder()
                 .setResolutionSelector(resolutionSelector)
+                .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_RGBA_8888) // Optimization: Hardware acceleration for YUV->RGB
                 .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
                 .build()
                 .also { analysis ->
