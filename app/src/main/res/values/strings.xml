@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Kultur Juara Vision</string>
+    <string name="header_ykji">YAYASAN KULTUR JUARA INDONESIA\nDigital Sport Science Assessment</string>
+
+    <string name="status_waiting">Menyiapkan Kamera...</string>
+    <string name="status_ready_jump">Siap Lompat! (Ref: %1$d cm)</string>
+    <string name="status_too_close">Mundur! Badan harus terlihat full.</string>
+    <string name="status_no_athlete">Tidak ada atlet</string>
+
+    <string name="reaction_ready">SIAP?</string>
+    <string name="reaction_instr">Tekan tombol PLAY untuk Mulai</string>
+    <string name="reaction_wait">TUNGGU...</string>
+    <string name="reaction_go">GO!</string>
+
+    <string name="perm_required">Izin kamera diperlukan!</string>
+</resources>
