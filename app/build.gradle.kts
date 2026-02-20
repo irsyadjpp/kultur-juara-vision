@@ -77,4 +77,10 @@ dependencies {
     // 5. Navigation
     implementation("androidx.navigation:navigation-fragment-ktx:2.8.5")
     implementation("androidx.navigation:navigation-ui-ktx:2.8.5")
+
+    // 6. Biometrics
+    implementation("androidx.biometric:biometric:1.1.0")
+
+    // 7. QR Code Scanner (GMS)
+    implementation("com.google.android.gms:play-services-code-scanner:16.1.0")
 }

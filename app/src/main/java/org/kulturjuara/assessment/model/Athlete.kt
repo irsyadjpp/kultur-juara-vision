@@ -5,6 +5,7 @@ import com.google.firebase.firestore.DocumentId
 data class Athlete(
     @DocumentId
     val id: String = "",
+    val isAction: Boolean = false, // New field for UI buttons (e.g. "Scan ID")
 
     // A. Data Pribadi
     val fullName: String = "",

@@ -19,8 +19,7 @@
         android:extractNativeLibs="true">
         <activity
             android:name=".LoginActivity"
-            android:exported="true"
-            android:theme="@style/Theme.KulturJuaraVision">
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -28,17 +27,28 @@
         </activity>
 
         <activity
-            android:name=".AthleteSelectionActivity"
+            android:name=".ParentDashboardActivity"
             android:exported="false"
-            android:theme="@style/Theme.KulturJuaraVision" />
-
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".AdminDashboardActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".AthleteDashboardActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
         <activity
             android:name=".DashboardActivity"
             android:exported="false"
-            android:theme="@style/Theme.KulturJuaraVision" />
+            android:screenOrientation="portrait" />
 
         <activity
             android:name=".MainActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".RegisterAthleteActivity"
             android:exported="false" />
 
     </application>

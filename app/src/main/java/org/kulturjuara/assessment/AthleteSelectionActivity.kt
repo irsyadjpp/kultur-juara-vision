@@ -7,7 +7,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.firebase.firestore.FirebaseFirestore
-import org.kulturjuara.assessment.adapter.AthleteAdapter
+import org.kulturjuara.assessment.adapters.AthleteAdapter
 import org.kulturjuara.assessment.databinding.ActivityAthleteSelectionBinding
 import org.kulturjuara.assessment.model.Athlete
 
@@ -46,7 +46,7 @@ class AthleteSelectionActivity : AppCompatActivity() {
             .get()
             .addOnSuccessListener { result ->
                 val athleteList = result.map { document ->
-                    document.toObject(Athlete::class.java).copy(id = document.id)
+                    document.toObject(Athlete::class.java) // .copy(id = document.id) if needed, but Firestore object mapping usually handles fields if they match
                 }
                 adapter.updateData(athleteList)
                 binding.progressBar.visibility = View.GONE

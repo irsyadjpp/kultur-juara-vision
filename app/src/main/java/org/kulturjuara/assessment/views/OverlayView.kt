@@ -32,18 +32,33 @@ class OverlayView @JvmOverloads constructor(
     private var resultText: String = ""
     private var resultColor: Int = Color.WHITE
 
+    var isAgilityMode: Boolean = false
+    private val boxPaint = Paint()
+
     init {
         initPaints()
+        // WAJIB: Hardware acceleration dimatikan khusus untuk view ini agar efek shadow/glow muncul
+        setLayerType(LAYER_TYPE_SOFTWARE, null)
+        
+        boxPaint.color = Color.parseColor("#4400FF00") // Semi-transparent Green
+        boxPaint.style = Paint.Style.FILL
+        boxPaint.strokeWidth = 5f
     }
 
     private fun initPaints() {
-        linePaint.color = Color.CYAN
-        linePaint.strokeWidth = 12f
+        // Gaya Garis Tulang (Neon Green)
+        linePaint.color = Color.parseColor("#39FF14") // Neon Green
+        linePaint.strokeWidth = 10f
         linePaint.style = Paint.Style.STROKE
+        linePaint.strokeCap = Paint.Cap.ROUND
+        // Efek Glowing
+        linePaint.setShadowLayer(15f, 0f, 0f, Color.parseColor("#39FF14"))
 
-        pointPaint.color = Color.YELLOW
-        pointPaint.strokeWidth = 12f
+        // Gaya Titik Sendi (Gold YKJI)
+        pointPaint.color = Color.parseColor("#FFD700") // Gold
+        pointPaint.strokeWidth = 15f
         pointPaint.style = Paint.Style.FILL
+        pointPaint.setShadowLayer(10f, 0f, 0f, Color.parseColor("#FFD700"))
 
         textPaint.color = Color.WHITE
         textPaint.textSize = 64f
@@ -69,17 +84,7 @@ class OverlayView @JvmOverloads constructor(
         results = poseLandmarkerResult
         this.imageHeight = imageHeight
         this.imageWidth = imageWidth
-
-        scaleFactor = when (runningMode) {
-            RunningMode.IMAGE, RunningMode.VIDEO -> {
-                min(width * 1f / imageWidth, height * 1f / imageHeight)
-            }
-            RunningMode.LIVE_STREAM -> {
-                // PreviewView is in FILL_START mode. So we need to scale up to be at least as big as the view by the smallest dimension.
-                // However, usually we just max scale to fill screen.
-                max(width * 1f / imageWidth, height * 1f / imageHeight)
-            }
-        }
+        this.scaleFactor = max(width * 1f / imageWidth, height * 1f / imageHeight)
         invalidate()
     }
 
@@ -92,11 +97,39 @@ class OverlayView @JvmOverloads constructor(
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
 
+        // Draw Agility Box if in Agility Mode
+        if (isAgilityMode) {
+            // Box Coordinates match AgilityTimerProcessor (0.4 to 0.6 X, > 0.7 Y)
+            val left = width * 0.4f
+            val right = width * 0.6f
+            val top = height * 0.7f
+            val bottom = height * 1.0f
+            
+            canvas.drawRect(left, top, right, bottom, boxPaint)
+            
+            // Draw Box Border
+            val borderPaint = Paint(linePaint)
+            borderPaint.color = Color.WHITE
+            borderPaint.style = Paint.Style.STROKE
+            borderPaint.strokeWidth = 5f
+            canvas.drawRect(left, top, right, bottom, borderPaint)
+            
+            // Draw Label
+            val label = "START BOX"
+            val textWidth = textPaint.measureText(label)
+            canvas.drawText(label, left + (right - left - textWidth)/2, top - 20, textPaint)
+        }
+
         // Draw Result Text usually top center
         if (resultText.isNotEmpty()) {
             textPaint.color = resultColor
-            val textWidth = textPaint.measureText(resultText)
-            canvas.drawText(resultText, (width - textWidth) / 2, 120f, textPaint)
+            val lines = resultText.split("\n")
+            var currentY = 120f
+            for (line in lines) {
+                val textWidth = textPaint.measureText(line)
+                canvas.drawText(line, (width - textWidth) / 2, currentY, textPaint)
+                currentY += textPaint.textSize * 1.2f // Add spacing
+            }
         }
 
         results?.let { poseLandmarkerResult ->

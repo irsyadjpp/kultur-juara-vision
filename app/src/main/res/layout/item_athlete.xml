@@ -1,86 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout 
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
+    android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="16dp">
+    android:orientation="vertical"
+    android:gravity="center"
+    android:layout_marginEnd="16dp">
 
-    <!-- Card Background with Sporty Stroke -->
-    <View
-        android:id="@+id/cardBg"
-        android:layout_width="match_parent"
-        android:layout_height="100dp"
-        android:background="@drawable/bg_panel_sporty"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-
-    <!-- Pseudo-Avatar Circle -->
-    <View
-        android:id="@+id/avatarBg"
+    <ImageView
+        android:id="@+id/ivAvatar"
         android:layout_width="60dp"
         android:layout_height="60dp"
-        android:layout_marginStart="20dp"
-        android:background="@drawable/bg_panel_sporty"
-        android:backgroundTint="@color/brand_yellow"
-        app:layout_constraintBottom_toBottomOf="@id/cardBg"
-        app:layout_constraintStart_toStartOf="@id/cardBg"
-        app:layout_constraintTop_toTopOf="@id/cardBg" />
+        android:padding="16dp"
+        android:src="@android:drawable/ic_menu_camera"
+        android:background="@drawable/bg_circle_icon_gray"
+        app:tint="#FFFFFF" />
 
     <TextView
-        android:id="@+id/tvInitials"
+        android:id="@+id/tvName"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="AD"
-        android:textColor="@color/brand_black"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="@id/avatarBg"
-        app:layout_constraintEnd_toEndOf="@id/avatarBg"
-        app:layout_constraintStart_toStartOf="@id/avatarBg"
-        app:layout_constraintTop_toTopOf="@id/avatarBg" />
-
-    <!-- Athlete Info -->
-    <TextView
-        android:id="@+id/tvAthleteName"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
-        android:fontFamily="sans-serif-black"
-        android:text="Atlet Name"
-        android:textAllCaps="true"
-        android:textColor="@color/brand_white"
-        android:textSize="20sp"
-        app:layout_constraintBottom_toTopOf="@id/tvStatus"
-        app:layout_constraintEnd_toStartOf="@id/iconArrow"
-        app:layout_constraintStart_toEndOf="@id/avatarBg"
-        app:layout_constraintTop_toTopOf="@id/cardBg"
-        app:layout_constraintVertical_chainStyle="packed" />
-
-    <TextView
-        android:id="@+id/tvStatus"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="READY TO TRAIN"
-        android:textColor="@color/brand_yellow"
+        android:text="Nama"
+        android:textColor="#FFFFFF"
         android:textSize="12sp"
         android:textStyle="bold"
-        android:letterSpacing="0.1"
-        app:layout_constraintStart_toStartOf="@id/tvAthleteName"
-        app:layout_constraintTop_toBottomOf="@id/tvAthleteName" />
-
-    <!-- Action Arrow -->
-    <ImageView
-        android:id="@+id/iconArrow"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
-        android:layout_marginEnd="20dp"
-        android:src="@android:drawable/ic_media_play"
-        app:tint="@color/brand_red"
-        app:layout_constraintBottom_toBottomOf="@id/cardBg"
-        app:layout_constraintEnd_toEndOf="@id/cardBg"
-        app:layout_constraintTop_toTopOf="@id/cardBg" />
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+        android:layout_marginTop="8dp"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:maxWidth="70dp"
+        android:gravity="center"/>
+</LinearLayout>
